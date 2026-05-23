@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise For Brinda 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+background:
+linear-gradient(135deg,#ffb6d9,#ffd6ec,#ffc1cc,#ff9ad5);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+color:white;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.screen{
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+#loginScreen{
+display:flex;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:24px;
+pointer-events:none;
+animation:floatHeart linear forwards;
+z-index:9999;
+}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* TITLE */
+
+.glow-title{
+font-size:2.7rem;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff1493,
+0 0 40px #ff69b4;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.subtitle{
+margin-top:15px;
+font-size:1.1rem;
+font-weight:bold;
+}
+
+/* TEDDY */
+
+#teddy{
+width:220px;
+margin:20px 0;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+/* INPUT */
+
+#nameInput{
+padding:15px;
+width:280px;
+border:none;
+outline:none;
+border-radius:50px;
+text-align:center;
+font-size:1rem;
+box-shadow:0 0 15px rgba(255,20,147,.5);
+}
+
+/* BUTTONS */
+
+button{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:
+linear-gradient(45deg,#ff1493,#ff69b4);
+color:white;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(255,20,147,.3);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#errorMessage{
+margin-top:15px;
+display:none;
+font-weight:bold;
+font-size:1.2rem;
+}
+
+/* PUZZLE */
+
+#puzzleBoard{
+display:grid;
+grid-template-columns:repeat(3,90px);
+grid-template-rows:repeat(3,90px);
+gap:4px;
+margin-top:20px;
+padding:10px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(10px);
+border-radius:20px;
+}
+
+.puzzle-piece{
+width:90px;
+height:90px;
+background-image:url('./brinda.jpg');
+background-size:270px 270px;
+background-repeat:no-repeat;
+border-radius:10px;
+border:2px solid rgba(255,255,255,.5);
+}
+
+@media(max-width:600px){
+
+#puzzleBoard{
+grid-template-columns:repeat(3,28vw);
+grid-template-rows:repeat(3,28vw);
+}
+
+.puzzle-piece{
+width:28vw;
+height:28vw;
+background-size:84vw 84vw;
+}
+
+}
+
+/* GAME */
+
+#gameCanvas{
+background:linear-gradient(to top,#ffd6e7,#fff5f8);
+border-radius:20px;
+border:4px solid white;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+max-width:100%;
+}
+
+/* CAMERA */
+
+#cameraContainer{
+width:320px;
+height:240px;
+overflow:hidden;
+border-radius:20px;
+border:5px solid white;
+background:black;
+}
+
+video{
+width:100%;
+height:100%;
+object-fit:cover;
+transform:scaleX(-1);
+}
+
+/* NOTE */
+
+.note-paper{
+background:#fffdf4;
+padding:30px;
+max-width:600px;
+border-radius:20px;
+line-height:2em;
+color:#5a3b44;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+margin-top:20px;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+border:none;
+outline:none;
+resize:none;
+font-size:1rem;
+}
+
+/* FIREWORKS */
+
+.firework{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+pointer-events:none;
+animation:explode 1s ease-out forwards;
+z-index:9999;
+}
+
+@keyframes explode{
+0%{
+transform:translate(0,0) scale(1);
+opacity:1;
+}
+100%{
+transform:translate(var(--x),var(--y)) scale(0);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen" class="screen">
+
+<h1 class="glow-title">
+A Magical Surprise For Brinda 💖
+</h1>
+
+<img
+id="teddy"
+src="https://media.tenor.com/t5qB6Vj9J0MAAAAi/teddy-bear-love.gif">
+
+<p class="subtitle">
+Only the real Brinda can enter ✨
+</p>
+
+<input
+type="text"
+id="nameInput"
+placeholder="Enter your magical name ❤️">
+
+<button
+id="proceedButton"
+style="display:none;">
+Proceed 💖
+</button>
+
+<div id="errorMessage">
+Noooo 😭 Wrong person!!
+</div>
+
+</div>
+
+<!-- PUZZLE -->
+
+<div id="puzzleScreen" class="screen">
+
+<h1 class="glow-title">
+🧩 Rebuild The Queen
+</h1>
+
+<p class="subtitle">
+Arrange the puzzle 💖
+</p>
+
+<div id="puzzleBoard"></div>
+
+<button
+id="puzzleNextBtn"
+style="display:none;"
+onclick="goToGame()">
+
+Continue ➔
+
+</button>
+
+</div>
+
+<!-- GAME -->
+
+<div id="gameScreen" class="screen">
+
+<h1 class="glow-title">
+💖 Brinda's Dreams Journey
+</h1>
+
+<p class="subtitle">
+Collect:
+🏆 Success • 🏡 Home • ❤️ Love
+</p>
+
+<canvas
+id="gameCanvas"
+width="900"
+height="420">
+</canvas>
+
+<div
+id="gameScore"
+style="
+margin-top:15px;
+font-size:1.2rem;
+font-weight:bold;">
+
+Brinda collected: 0 / 3
+
+</div>
+
+<button
+id="gameNextBtn"
+style="display:none;"
+onclick="goToCameraScreen()">
+
+Next Surprise ➔
+
+</button>
+
+</div>
+
+<!-- CAMERA -->
+
+<div id="cameraScreen" class="screen">
+
+<h1 class="glow-title">
+📸 Smile Detector
+</h1>
+
+<p class="subtitle">
+Smile to unlock final surprise 💖
+</p>
+
+<div id="cameraContainer">
+
+<video
+id="video"
+autoplay
+playsinline>
+</video>
+
+</div>
+
+<div
+id="smileStatus"
+style="
+margin-top:15px;
+font-size:1.2rem;
+font-weight:bold;">
+
+Detecting smile...
+
+</div>
+
+<button
+id="cameraNextBtn"
+style="display:none;"
+onclick="goToFinal()">
+
+Unlock Final Surprise 💖
+
+</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="finalScreen" class="screen">
+
+<h1 class="glow-title">
+✨ For The Sweetest Girl ✨
+</h1>
+
+<div class="note-paper">
+
+Dear Brinda 💖
+<br><br>
+
+You deserve every happiness in this world.
+
+You're hardworking,
+beautiful,
+kind,
+and truly special ✨
+
+May you always have:
+<br><br>
+
+🏆 Success
+<br>
+🏡 A Beautiful Home
+<br>
+❤️ Endless Love
+<br><br>
+
+Keep smiling forever 💖
+
+<br><br>
+
+— Made with lots of love ❤️
+
+</div>
+
+<div
+style="
+margin-top:30px;
+background:rgba(255,255,255,.2);
+padding:25px;
+border-radius:20px;
+width:min(450px,90%);
+">
+
+<h2>
+💌 Feedback
+</h2>
+
+<textarea
+id="feedbackInput"
+placeholder="How did you like this surprise?">
+</textarea>
+
+<button onclick="submitFeedback()">
+
+Send Feedback 💖
+
+</button>
+
+<div
+id="feedbackMessage"
+style="
+margin-top:15px;
+font-weight:bold;">
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* HEARTS */
+
+setInterval(()=>{
+
+const heart =
+document.createElement("div");
+
+heart.className="heart";
+
+heart.innerText =
+["💖","💕","✨","🌸"][Math.floor(Math.random()*4)];
+
+heart.style.left =
+Math.random()*100+"vw";
+
+heart.style.animationDuration =
+(Math.random()*4+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+},400);
+
+/* LOGIN */
+
+const input =
+document.getElementById("nameInput");
+
+const button =
+document.getElementById("proceedButton");
+
+const error =
+document.getElementById("errorMessage");
+
+let runCount = 0;
+
+input.addEventListener("input",()=>{
+
+const val =
+input.value.trim().toLowerCase();
+
+if(val==="brinda"){
+
+error.style.display="none";
+
+button.style.display="inline-block";
+
+}else{
+
+button.style.display="none";
+
+error.style.display="block";
+
+}
+
+});
+
+function moveButton(){
+
+if(runCount<5){
+
+button.style.position="absolute";
+
+button.style.left =
+Math.random()*(window.innerWidth-200)+"px";
+
+button.style.top =
+Math.random()*(window.innerHeight-100)+"px";
+
+runCount++;
+
+}else{
+
+button.innerText =
+"Okay You Win 💖";
+
+button.removeEventListener(
+"mouseover",
+moveButton
+);
+
+}
+
+}
+
+button.addEventListener(
+"mouseover",
+moveButton
+);
+
+button.addEventListener("click",()=>{
+
+if(runCount<5)return;
+
+document.getElementById(
+"loginScreen"
+).style.display="none";
+
+document.getElementById(
+"puzzleScreen"
+).style.display="flex";
+
+initPuzzle();
+
+});
+
+/* PUZZLE */
+
+let pieces=[];
+
+const correctOrder =
+[0,1,2,3,4,5,6,7,8];
+
+let selectedPiece = null;
+
+function initPuzzle(){
+
+pieces =
+[...correctOrder]
+.sort(()=>Math.random()-0.5);
+
+renderPuzzle();
+
+}
+
+function renderPuzzle(){
+
+const board =
+document.getElementById("puzzleBoard");
+
+board.innerHTML="";
+
+pieces.forEach((piece,currentPos)=>{
+
+const div =
+document.createElement("div");
+
+div.className="puzzle-piece";
+
+const row =
+Math.floor(piece/3);
+
+const col =
+piece%3;
+
+if(window.innerWidth > 600){
+
+div.style.backgroundPosition =
+`-${col*90}px -${row*90}px`;
+
+}else{
+
+div.style.backgroundPosition =
+`-${col*28}vw -${row*28}vw`;
+
+}
+
+div.dataset.pos=currentPos;
+
+div.addEventListener("click",()=>{
+
+if(selectedPiece===null){
+
+selectedPiece=currentPos;
+
+div.style.outline=
+"4px solid yellow";
+
+}else{
+
+[
+pieces[selectedPiece],
+pieces[currentPos]
+]
+=
+[
+pieces[currentPos],
+pieces[selectedPiece]
+];
+
+selectedPiece=null;
+
+renderPuzzle();
+
+if(
+JSON.stringify(pieces)
+===
+JSON.stringify(correctOrder)
+){
+
+fireworks();
+
+document.getElementById(
+"puzzleNextBtn"
+).style.display=
+"inline-block";
+
+}
+
+}
+
+});
+
+board.appendChild(div);
+
+});
+
+}
+
+/* GAME */
+
+function goToGame(){
+
+document.getElementById(
+"puzzleScreen"
+).style.display="none";
+
+document.getElementById(
+"gameScreen"
+).style.display="flex";
+
+startGame();
+
+}
+
+function startGame(){
+
+const canvas =
+document.getElementById("gameCanvas");
+
+const ctx =
+canvas.getContext("2d");
+
+/* JUMP BUTTON */
+
+if(!document.getElementById("jumpBtn")){
+
+const jumpBtn =
+document.createElement("button");
+
+jumpBtn.id="jumpBtn";
+
+jumpBtn.innerText="⬆️ JUMP";
+
+jumpBtn.style.position="fixed";
+jumpBtn.style.bottom="20px";
+jumpBtn.style.right="20px";
+jumpBtn.style.zIndex="9999";
+
+document.body.appendChild(jumpBtn);
+
+jumpBtn.addEventListener("click",()=>{
+jumpNow();
+});
+
+jumpBtn.addEventListener("touchstart",()=>{
+jumpNow();
+});
+
+}
+
+const player={
+x:60,
+y:290,
+dy:0,
+jumping:false
+};
+
+const gravity=0.65;
+
+const keys={};
+
+let score=0;
+
+const items=[
+
+{x:180,y:300,emoji:"🏆",taken:false},
+{x:380,y:260,emoji:"🏡",taken:false},
+{x:600,y:220,emoji:"❤️",taken:false}
+
+];
+
+const bads=[
+
+{x:290,y:325,emoji:"😵"},
+{x:500,y:325,emoji:"⏰"}
+
+];
+
+document.addEventListener("keydown",e=>{
+
+keys[e.code]=true;
+
+if(e.code==="Space"){
+
+jumpNow();
+
+}
+
+});
+
+document.addEventListener("keyup",e=>{
+keys[e.code]=false;
+});
+
+function jumpNow(){
+
+if(!player.jumping){
+
+player.dy=-12;
+
+player.jumping=true;
+
+}
+
+}
+
+function drawBackground(){
+
+const grad=
+ctx.createLinearGradient(0,0,0,420);
+
+grad.addColorStop(0,"#ffe0f0");
+grad.addColorStop(1,"#fff7fb");
+
+ctx.fillStyle=grad;
+
+ctx.fillRect(0,0,900,420);
+
+ctx.fillStyle="#ffb6d9";
+
+ctx.fillRect(0,360,900,60);
+
+}
+
+function drawGirl(){
+
+ctx.font="58px serif";
+
+const bounce=
+Math.sin(Date.now()*0.01)*2;
+
+ctx.fillText(
+"👩🏻‍💼",
+player.x,
+player.y+bounce
+);
+
+}
+
+function drawItems(){
+
+ctx.font="40px serif";
+
+items.forEach(item=>{
+
+if(!item.taken){
+
+const floatY=
+Math.sin(Date.now()*0.005)*5;
+
+ctx.fillText(
+item.emoji,
+item.x,
+item.y+floatY
+);
+
+if(
+Math.abs(player.x-item.x)<40 &&
+Math.abs(player.y-item.y)<50
+){
+
+item.taken=true;
+
+score++;
+
+fireworks();
+
+document.getElementById(
+"gameScore"
+).innerText=
+"Brinda collected: "+
+score+
+" / 3";
+
+}
+
+}
+
+});
+
+}
+
+function drawBads(){
+
+ctx.font="38px serif";
+
+bads.forEach(bad=>{
+
+ctx.fillText(
+bad.emoji,
+bad.x,
+bad.y
+);
+
+if(
+Math.abs(player.x-bad.x)<35 &&
+Math.abs(player.y-bad.y)<40
+){
+
+player.x=60;
+player.y=290;
+
+}
+
+});
+
+}
+
+function update(){
+
+ctx.clearRect(
+0,
+0,
+900,
+420
+);
+
+drawBackground();
+
+if(keys["ArrowRight"]){
+
+player.x+=5;
+
+}
+
+if(keys["ArrowLeft"]){
+
+player.x-=5;
+
+}
+
+player.y+=player.dy;
+
+player.dy+=gravity;
+
+if(player.y>=290){
+
+player.y=290;
+
+player.dy=0;
+
+player.jumping=false;
+
+}
+
+if(player.x<0)
+player.x=0;
+
+if(player.x>840)
+player.x=840;
+
+drawItems();
+
+drawBads();
+
+drawGirl();
+
+if(score===3){
+
+document.getElementById(
+"gameScore"
+).innerHTML=
+"✨ Brinda now has Success, Home & Love 💖";
+
+document.getElementById(
+"gameNextBtn"
+).style.display=
+"inline-block";
+
+}
+
+requestAnimationFrame(update);
+
+}
+
+update();
+
+}
+
+/* CAMERA */
+
+function goToCameraScreen(){
+
+document.getElementById(
+"gameScreen"
+).style.display="none";
+
+document.getElementById(
+"cameraScreen"
+).style.display="flex";
+
+startCamera();
+
+}
+
+function startCamera(){
+
+const video=
+document.getElementById("video");
+
+navigator.mediaDevices
+.getUserMedia({video:true})
+.then(stream=>{
+
+video.srcObject=stream;
+
+});
+
+let smileTime=0;
+
+const status=
+document.getElementById("smileStatus");
+
+const interval=setInterval(()=>{
+
+smileTime++;
+
+status.innerText=
+[
+"Looking for smile 😊",
+"Almost there 😄",
+"Smile bigger 💖",
+"Smile detected ✨"
+][Math.min(smileTime-1,3)];
+
+if(smileTime>=4){
+
+fireworks();
+
+document.getElementById(
+"cameraNextBtn"
+).style.display=
+"inline-block";
+
+clearInterval(interval);
+
+}
+
+},2000);
+
+}
+
+/* FINAL */
+
+function goToFinal(){
+
+document.getElementById(
+"cameraScreen"
+).style.display="none";
+
+document.getElementById(
+"finalScreen"
+).style.display="flex";
+
+fireworks();
+
+}
+
+/* FIREWORKS */
+
+function fireworks(){
+
+for(let i=0;i<60;i++){
+
+const fw=
+document.createElement("div");
+
+fw.className="firework";
+
+fw.style.left=
+window.innerWidth/2+"px";
+
+fw.style.top=
+window.innerHeight/2+"px";
+
+fw.style.background=
+`hsl(${Math.random()*360},100%,70%)`;
+
+fw.style.setProperty(
+"--x",
+(Math.random()-0.5)*600+"px"
+);
+
+fw.style.setProperty(
+"--y",
+(Math.random()-0.5)*600+"px"
+);
+
+document.body.appendChild(fw);
+
+setTimeout(()=>{
+fw.remove();
+},1000);
+
+}
+
+}
+
+/* FEEDBACK */
+
+function submitFeedback(){
+
+const feedback=
+document.getElementById(
+"feedbackInput"
+).value;
+
+if(feedback.trim()===""){
+
+alert("Write something 💖");
+
+return;
+
+}
+
+localStorage.setItem(
+"brindaFeedback",
+feedback
+);
+
+document.getElementById(
+"feedbackMessage"
+).innerText=
+"Feedback sent 💖";
+
+fireworks();
+
+}
+
+</script>
+
+</body>
+</html>
